@@ -9,5 +9,5 @@ if not api_key:
 with LiveScoreClient(api_key=api_key) as client:
     sports = client.sports()
     print('sports', sports)
-    live_scores = client.live_scores(sport='football')
+    live_scores = client.live_scores(sport='soccer')
     print('live_scores', live_scores)
