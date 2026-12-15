@@ -1,0 +1,47 @@
+{
+  "name": "crawlora/livescore",
+  "description": "PHP client for Crawlora's hosted LiveScore API. Access live and dated scores, match statistics, competitions, teams, players, search, and news.",
+  "keywords": [
+    "crawlora",
+    "api-client",
+    "sdk",
+    "web-scraping",
+    "scraping-api",
+    "livescore",
+    "livescore-api",
+    "livescore-scraper",
+    "livescore-data",
+    "livescore-live-dated-scores",
+    "livescore-match-statistics",
+    "livescore-competitions",
+    "livescore-teams",
+    "livescore-players",
+    "livescore-search",
+    "livescore-news"
+  ],
+  "type": "library",
+  "license": "MIT",
+  "require": {
+    "php": ">=8.1",
+    "ext-curl": "*",
+    "ext-json": "*"
+  },
+  "autoload": {
+    "psr-4": {
+      "Crawlora\\Livescore\\": "php/src/Crawlora/Livescore/"
+    }
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "Crawlora\\Livescore\\Tests\\": "php/tests/"
+    }
+  },
+  "scripts": {
+    "test": "php php/tests/client_test.php"
+  },
+  "homepage": "https://crawlora.net/?utm_source=packagist&utm_medium=referral&utm_campaign=platform-clients&utm_content=livescore-php-homepage",
+  "support": {
+    "source": "https://github.com/Crawlora-org/crawlora-livescore",
+    "docs": "https://github.com/Crawlora-org/crawlora-livescore/blob/main/php/README.md"
+  }
+}

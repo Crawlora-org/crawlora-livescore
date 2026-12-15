@@ -1,0 +1,1284 @@
+{
+  "basePath": "/api/v1",
+  "definitions": {
+    "app.Response": {
+      "description": "The Response struct is used for wrapping the API response with a code, message, and data.",
+      "properties": {
+        "code": {
+          "description": "Code is the HTTP status code or a custom code used to indicate the result of the request\n@example 200",
+          "type": "integer"
+        },
+        "data": {
+          "description": "Data is the response data (can be any object or null)\n@example {\"id\": 1, \"name\": \"John Doe\"}"
+        },
+        "msg": {
+          "description": "Msg is the message that describes the result of the request\n@example \"Request successful\""
+        }
+      },
+      "type": "object"
+    },
+    "livescore.livescoreNewsFeedItemDoc": {
+      "properties": {
+        "author": {
+          "example": "LiveScore",
+          "type": "string"
+        },
+        "categories": {
+          "example": [
+            "football"
+          ],
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "content": {
+          "example": "<p>The complete RSS story body.</p>",
+          "type": "string"
+        },
+        "description": {
+          "example": "A short summary of the latest story.",
+          "type": "string"
+        },
+        "guid": {
+          "example": "https://www.livescore.com/en/news/football/example-story/",
+          "type": "string"
+        },
+        "link": {
+          "example": "https://www.livescore.com/en/news/football/example-story/",
+          "type": "string"
+        },
+        "published_at": {
+          "example": "Sat, 26 Sep 2026 08:45:00 GMT",
+          "type": "string"
+        },
+        "title": {
+          "example": "Latest football news",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "livescore.livescoreNewsFeedResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "properties": {
+            "count": {
+              "example": 75,
+              "type": "integer"
+            },
+            "items": {
+              "items": {
+                "$ref": "#/definitions/livescore.livescoreNewsFeedItemDoc"
+              },
+              "type": "array"
+            },
+            "source_url": {
+              "example": "https://www.livescore.com/en/news/rss.xml",
+              "type": "string"
+            }
+          },
+          "type": "object"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "livescore.livescoreNewsPublisherDoc": {
+      "properties": {
+        "contact": {
+          "example": "https://www.statsperform.com/contact/",
+          "type": "string"
+        },
+        "logo_url": {
+          "example": "https://www.livescore.com/ls-web-assets/images/publishers-stats-perform.webp",
+          "type": "string"
+        },
+        "name": {
+          "example": "Stats Perform",
+          "type": "string"
+        },
+        "telephone": {
+          "example": "+1 866 221 1426",
+          "type": "string"
+        },
+        "website": {
+          "example": "https://www.statsperform.com/",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "livescore.livescoreNewsPublishersResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "properties": {
+            "count": {
+              "example": 6,
+              "type": "integer"
+            },
+            "publishers": {
+              "items": {
+                "$ref": "#/definitions/livescore.livescoreNewsPublisherDoc"
+              },
+              "type": "array"
+            },
+            "source_url": {
+              "example": "https://www.livescore.com/en/news/publishers/",
+              "type": "string"
+            }
+          },
+          "type": "object"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "livescore.livescoreSearchResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "properties": {
+            "query": {
+              "example": "Manchester City",
+              "type": "string"
+            },
+            "results": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "source_url": {
+              "example": "https://prod-cdn-search-api.lsmedia1.com/api/v2/search/soccer?categories=true&locale=en&query=Manchester+City&stages=true&teams=true&limit=10",
+              "type": "string"
+            },
+            "sport": {
+              "example": "soccer",
+              "type": "string"
+            }
+          },
+          "type": "object"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "livescore.newsCategoriesResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "properties": {
+            "categories": {
+              "items": {
+                "$ref": "#/definitions/livescore.newsCategoryDoc"
+              },
+              "type": "array"
+            }
+          },
+          "type": "object"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "livescore.newsCategoryDoc": {
+      "properties": {
+        "id": {
+          "example": "football",
+          "type": "string"
+        },
+        "name": {
+          "example": "Football",
+          "type": "string"
+        },
+        "type": {
+          "example": "sport",
+          "type": "string"
+        },
+        "url": {
+          "example": "https://www.livescore.com/en/news/football/",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "livescore.responseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/livescore.sourceDataDoc"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "livescore.sourceDataDoc": {
+      "properties": {
+        "data": {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        "source_url": {
+          "example": "https://www.livescore.com/en/football/uefa-nations-league/league-b-group-3/austria-vs-israel/1738267/",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "livescore.sportDoc": {
+      "properties": {
+        "id": {
+          "example": "soccer",
+          "type": "string"
+        },
+        "name": {
+          "example": "Football",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "livescore.sportsResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "properties": {
+            "sports": {
+              "items": {
+                "$ref": "#/definitions/livescore.sportDoc"
+              },
+              "type": "array"
+            }
+          },
+          "type": "object"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    }
+  },
+  "host": "api.crawlora.net",
+  "info": {
+    "contact": {
+      "email": "support@crawlora.net",
+      "name": "API Support",
+      "url": "https://crawlora.net"
+    },
+    "description": "Crawlora is a hosted web-data and SERP API: call documented REST endpoints and get normalized JSON instead of HTML to parse — across search/SERP, maps and local, e-commerce, app stores, social, media and finance. One API key; Crawlora runs the proxy rotation, headless browsers and parsing behind the scenes. Billed pay-on-success: charged only on a successful 2xx response, 1-10 credits per call, with a free tier of 2,000 credits per month and no card. A hosted MCP server (mcp.crawlora.net/mcp) exposes the same catalog as agent tools. Search endpoints accept `q` as a universal alias for whichever search-term parameter they document (`query`, `term`, `keyword`, or Amazon's `k`), so one parameter name works across the whole catalog; an explicitly supplied documented name always wins.",
+    "license": {
+      "name": "Crawlora Terms of Service",
+      "url": "https://crawlora.net/terms"
+    },
+    "termsOfService": "https://crawlora.net/terms",
+    "title": "Crawlora API",
+    "version": "1.2",
+    "x-logo": {
+      "altText": "Crawlora",
+      "backgroundColor": "#FFFFFF",
+      "url": "https://raw.githubusercontent.com/Crawlora-org/crawlora-mcp/main/assets/logo-400x400.png"
+    }
+  },
+  "paths": {
+    "/livescore/competition": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns public competition or stage page data and its visible sections. Competition ids and tabs vary by sport; discover English sitemap-listed paths, including cricket stage pages, with /livescore/competitions.",
+        "operationId": "livescore-competition",
+        "parameters": [
+          {
+            "description": "Three to five lowercase path segments following /en/, such as football/england/premier-league or football/england/premier-league/standings",
+            "in": "query",
+            "name": "path",
+            "required": true,
+            "type": "string",
+            "x-example": "football/england/premier-league"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/livescore.responseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "LiveScore competition page and section data",
+        "tags": [
+          "livescore"
+        ]
+      }
+    },
+    "/livescore/competitions": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns English competition pages listed in LiveScore's public competition sitemaps plus competition-shaped pages listed in the English cricket sport sitemap. The sitemap index has dedicated competition sitemaps for soccer, hockey, basketball, and tennis; cricket discovery remains partial and dynamic.",
+        "operationId": "livescore-competitions",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/livescore.responseDoc"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "LiveScore competition page directory",
+        "tags": [
+          "livescore"
+        ]
+      }
+    },
+    "/livescore/live-scores": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns current live sections for a supported sport. Empty Sctns is a valid result when there are no live events. Use Nav and the final section Id for cursor paging.",
+        "operationId": "livescore-live-scores",
+        "parameters": [
+          {
+            "description": "LiveScore sport id",
+            "enum": [
+              "soccer",
+              "hockey",
+              "basketball",
+              "tennis",
+              "cricket"
+            ],
+            "in": "query",
+            "name": "sport",
+            "required": true,
+            "type": "string",
+            "x-example": "soccer"
+          },
+          {
+            "description": "UTC offset in hours from -12 through 14; defaults to 0",
+            "in": "query",
+            "maximum": 14,
+            "minimum": -12,
+            "name": "timezone_offset",
+            "type": "integer"
+          },
+          {
+            "description": "Request a paged live feed; defaults to false",
+            "in": "query",
+            "name": "paging",
+            "type": "boolean"
+          },
+          {
+            "description": "Section Id from the prior paged response, e.g. s-26031",
+            "in": "query",
+            "name": "cursor",
+            "type": "string",
+            "x-example": "s-26031"
+          },
+          {
+            "description": "Page direction in paged mode",
+            "enum": [
+              "down",
+              "up"
+            ],
+            "in": "query",
+            "name": "direction",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/livescore.responseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "LiveScore live scores by sport",
+        "tags": [
+          "livescore"
+        ]
+      }
+    },
+    "/livescore/match": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns the event data embedded in a public LiveScore match page. Data uses LiveScore's event payload shape; available fields vary by event and stage.",
+        "operationId": "livescore-match",
+        "parameters": [
+          {
+            "description": "Five path segments following /en/ in a LiveScore match URL",
+            "in": "query",
+            "name": "path",
+            "required": true,
+            "type": "string",
+            "x-example": "football/uefa-nations-league/league-b-group-3/austria-vs-israel/1738267"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/livescore.responseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "LiveScore match details",
+        "tags": [
+          "livescore"
+        ]
+      }
+    },
+    "/livescore/match-stats": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns the statistics section for a LiveScore match when the source exposes it.",
+        "operationId": "livescore-match-stats",
+        "parameters": [
+          {
+            "description": "Five-segment path after /en/ from a LiveScore match URL",
+            "in": "query",
+            "name": "path",
+            "required": true,
+            "type": "string",
+            "x-example": "football/uefa-nations-league/league-b-group-3/austria-vs-israel/1738267"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/livescore.responseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "LiveScore match statistics",
+        "tags": [
+          "livescore"
+        ]
+      }
+    },
+    "/livescore/news": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns the article cards for one LiveScore news route. `category` is required: `all` for the home feed, or a lowercase route path of up to six segments, such as `football/premier-league`, found via `livescore-news-categories`. The response carries `source_url` and the page `data`. Some articles link to third-party publishers, article bodies are not returned, and unknown paths return not found or an upstream error.",
+        "operationId": "livescore-news",
+        "parameters": [
+          {
+            "description": "all or a lowercase path from /livescore/news-categories; up to six segments",
+            "in": "query",
+            "name": "category",
+            "required": true,
+            "type": "string",
+            "x-example": "football/premier-league"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/livescore.responseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "LiveScore news by category or topic",
+        "tags": [
+          "livescore"
+        ]
+      }
+    },
+    "/livescore/news-article": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns the public full article record, including the article's structured content when supplied by LiveScore. Copy the path following /en/news/ from an article slug in /livescore/news.",
+        "operationId": "livescore-news-article",
+        "parameters": [
+          {
+            "description": "Two to eight lowercase path segments after /en/news/, copied from an article slug",
+            "in": "query",
+            "name": "path",
+            "required": true,
+            "type": "string",
+            "x-example": "football/man-city-guilty-of-114-charges-what-happens-next-man-city-square"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/livescore.responseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "LiveScore news article",
+        "tags": [
+          "livescore"
+        ]
+      }
+    },
+    "/livescore/news-categories": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns all current public news routes from LiveScore's own category sitemap files, including sports, competitions, tips, daily team feeds, and teams. The values update with the source sitemap.",
+        "operationId": "livescore-news-categories",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/livescore.newsCategoriesResponseDoc"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "LiveScore news categories",
+        "tags": [
+          "livescore"
+        ]
+      }
+    },
+    "/livescore/news-feed": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns latest public news items from LiveScore's global RSS feed. The source feed may include multiple sports and has no verified category filter. Set include_content=true to include each RSS item's full content:encoded body.",
+        "operationId": "livescore-news-feed",
+        "parameters": [
+          {
+            "default": false,
+            "description": "Include full RSS article content when available",
+            "in": "query",
+            "name": "include_content",
+            "type": "boolean"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/livescore.livescoreNewsFeedResponseDoc"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "LiveScore global RSS news feed",
+        "tags": [
+          "livescore"
+        ]
+      }
+    },
+    "/livescore/news-publishers": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns the current public publisher directory linked from LiveScore News, including publisher names, logos, websites, contact links, and telephone numbers.",
+        "operationId": "livescore-news-publishers",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/livescore.livescoreNewsPublishersResponseDoc"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "LiveScore news publisher directory",
+        "tags": [
+          "livescore"
+        ]
+      }
+    },
+    "/livescore/player": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns the public overview profile data for a player linked from a team squad, including player identity, current team/competition, career teams, recent-match context, and player league summary when supplied.",
+        "operationId": "livescore-player",
+        "parameters": [
+          {
+            "description": "season-stats/player-slug/numeric-player-id path copied from a public LiveScore player link",
+            "in": "query",
+            "name": "path",
+            "required": true,
+            "type": "string",
+            "x-example": "season-stats/radek-vitek/56253"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/livescore.responseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "LiveScore player profile",
+        "tags": [
+          "livescore"
+        ]
+      }
+    },
+    "/livescore/scores": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns either the unpaged full-day scoreboard or one cursor-paged UI-style section page for a supported sport and date. The response's Nav values indicate whether another page is available; use the last returned section Id as cursor. Sport ids are discoverable from /livescore/sports.",
+        "operationId": "livescore-scores",
+        "parameters": [
+          {
+            "description": "LiveScore sport id",
+            "enum": [
+              "soccer",
+              "hockey",
+              "basketball",
+              "tennis",
+              "cricket"
+            ],
+            "in": "query",
+            "name": "sport",
+            "required": true,
+            "type": "string",
+            "x-example": "soccer"
+          },
+          {
+            "description": "Calendar date in YYYYMMDD format",
+            "in": "query",
+            "name": "date",
+            "required": true,
+            "type": "string",
+            "x-example": "20260926"
+          },
+          {
+            "description": "UTC offset in hours from -12 through 14; defaults to 0",
+            "in": "query",
+            "maximum": 14,
+            "minimum": -12,
+            "name": "timezone_offset",
+            "type": "integer"
+          },
+          {
+            "description": "Request one UI-style page; defaults to false (full-day feed)",
+            "in": "query",
+            "name": "paging",
+            "type": "boolean"
+          },
+          {
+            "description": "Section Id from the prior paged response, e.g. s-26031",
+            "in": "query",
+            "name": "cursor",
+            "type": "string",
+            "x-example": "s-26031"
+          },
+          {
+            "description": "Page direction in paged mode",
+            "enum": [
+              "down",
+              "up"
+            ],
+            "in": "query",
+            "name": "direction",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/livescore.responseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "LiveScore scores and fixtures by sport and date",
+        "tags": [
+          "livescore"
+        ]
+      }
+    },
+    "/livescore/scores-toc": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns the event, player, section, and competition identifiers indexed by a sport and date. These IDs are date-specific and can help callers enumerate score-page sections.",
+        "operationId": "livescore-scores-toc",
+        "parameters": [
+          {
+            "description": "LiveScore sport id",
+            "enum": [
+              "soccer",
+              "hockey",
+              "basketball",
+              "tennis",
+              "cricket"
+            ],
+            "in": "query",
+            "name": "sport",
+            "required": true,
+            "type": "string",
+            "x-example": "soccer"
+          },
+          {
+            "description": "Calendar date in YYYYMMDD format",
+            "in": "query",
+            "name": "date",
+            "required": true,
+            "type": "string",
+            "x-example": "20260926"
+          },
+          {
+            "description": "UTC offset in hours from -12 through 14; defaults to 0",
+            "in": "query",
+            "maximum": 14,
+            "minimum": -12,
+            "name": "timezone_offset",
+            "type": "integer"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/livescore.responseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "LiveScore score date table of contents",
+        "tags": [
+          "livescore"
+        ]
+      }
+    },
+    "/livescore/search": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Searches the public LiveScore index for a free-text term, or browse its current team, competition-stage, and region-category sections with an empty query. Results are dynamic, limited per section, and are not a complete historical competition directory. Use /livescore/sports to discover all supported sport tokens.",
+        "operationId": "livescore-search",
+        "parameters": [
+          {
+            "description": "LiveScore sport token",
+            "enum": [
+              "soccer",
+              "hockey",
+              "basketball",
+              "tennis",
+              "cricket"
+            ],
+            "in": "query",
+            "name": "sport",
+            "required": true,
+            "type": "string",
+            "x-example": "soccer"
+          },
+          {
+            "description": "Optional free-text team, competition, or region term (up to 100 characters). Omit or leave empty to browse current results.",
+            "in": "query",
+            "maxLength": 100,
+            "name": "query",
+            "type": "string",
+            "x-example": "Manchester City"
+          },
+          {
+            "description": "Optional results per section (1 to 100). Defaults to 10 for a text query or 50 when query is empty.",
+            "in": "query",
+            "maximum": 100,
+            "minimum": 1,
+            "name": "limit",
+            "type": "integer",
+            "x-example": 50
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/livescore.livescoreSearchResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Search LiveScore teams, competitions, and regions",
+        "tags": [
+          "livescore"
+        ]
+      }
+    },
+    "/livescore/sports": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Lists the five sports in LiveScore's fixture navigation, with no inputs. The ids are `soccer` (shown as Football on the site), `hockey`, `basketball`, `tennis` and `cricket`. Use an id as the sport input of the LiveScore scores endpoint.",
+        "operationId": "livescore-sports",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/livescore.sportsResponseDoc"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "LiveScore supported sports",
+        "tags": [
+          "livescore"
+        ]
+      }
+    },
+    "/livescore/team": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns a public team page section such as overview, fixtures, results, standings, squad, player stats, or team stats. Tab paths and competition-specific identifiers are supplied by the source page; copy a team tab href from LiveScore.",
+        "operationId": "livescore-team",
+        "parameters": [
+          {
+            "description": "Five to nine lowercase path segments following /en/ from a public LiveScore team page or linked tab",
+            "in": "query",
+            "name": "path",
+            "required": true,
+            "type": "string",
+            "x-example": "football/team/name/2909/stats/teams/70"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/livescore.responseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "LiveScore team page and section data",
+        "tags": [
+          "livescore"
+        ]
+      }
+    }
+  },
+  "schemes": [
+    "https"
+  ],
+  "securityDefinitions": {
+    "ApiKeyAuth": {
+      "in": "header",
+      "name": "x-api-key",
+      "type": "apiKey"
+    }
+  },
+  "swagger": "2.0",
+  "tags": [
+    {
+      "name": "livescore"
+    }
+  ]
+}
