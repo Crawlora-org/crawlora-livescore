@@ -1,0 +1,722 @@
+{
+  "platform": "livescore",
+  "operationCount": 16,
+  "operationIds": [
+    "livescore-competition",
+    "livescore-competitions",
+    "livescore-live-scores",
+    "livescore-match",
+    "livescore-match-stats",
+    "livescore-news",
+    "livescore-news-article",
+    "livescore-news-categories",
+    "livescore-news-feed",
+    "livescore-news-publishers",
+    "livescore-player",
+    "livescore-scores",
+    "livescore-scores-toc",
+    "livescore-search",
+    "livescore-sports",
+    "livescore-team"
+  ],
+  "methods": {
+    "competition": "livescore-competition",
+    "competitions": "livescore-competitions",
+    "live_scores": "livescore-live-scores",
+    "match": "livescore-match",
+    "match_stats": "livescore-match-stats",
+    "news": "livescore-news",
+    "news_article": "livescore-news-article",
+    "news_categories": "livescore-news-categories",
+    "news_feed": "livescore-news-feed",
+    "news_publishers": "livescore-news-publishers",
+    "player": "livescore-player",
+    "scores": "livescore-scores",
+    "scores_toc": "livescore-scores-toc",
+    "search": "livescore-search",
+    "sports": "livescore-sports",
+    "team": "livescore-team"
+  },
+  "operations": {
+    "livescore-competition": {
+      "id": "livescore-competition",
+      "method": "GET",
+      "path": "/livescore/competition",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "path",
+          "in": "query",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Three to five lowercase path segments following /en/, such as football/england/premier-league or football/england/premier-league/standings",
+          "in": "query",
+          "name": "path",
+          "required": true,
+          "type": "string",
+          "x-example": "football/england/premier-league"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "livescore-competitions": {
+      "id": "livescore-competitions",
+      "method": "GET",
+      "path": "/livescore/competitions",
+      "pathParams": [],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "livescore-live-scores": {
+      "id": "livescore-live-scores",
+      "method": "GET",
+      "path": "/livescore/live-scores",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "sport",
+          "in": "query",
+          "type": "string",
+          "required": true,
+          "enum": [
+            "soccer",
+            "hockey",
+            "basketball",
+            "tennis",
+            "cricket"
+          ]
+        },
+        {
+          "name": "timezone_offset",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "paging",
+          "in": "query",
+          "type": "boolean"
+        },
+        {
+          "name": "cursor",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "direction",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "down",
+            "up"
+          ]
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "LiveScore sport id",
+          "enum": [
+            "soccer",
+            "hockey",
+            "basketball",
+            "tennis",
+            "cricket"
+          ],
+          "in": "query",
+          "name": "sport",
+          "required": true,
+          "type": "string",
+          "x-example": "soccer"
+        },
+        {
+          "description": "UTC offset in hours from -12 through 14; defaults to 0",
+          "in": "query",
+          "maximum": 14,
+          "minimum": -12,
+          "name": "timezone_offset",
+          "type": "integer"
+        },
+        {
+          "description": "Request a paged live feed; defaults to false",
+          "in": "query",
+          "name": "paging",
+          "type": "boolean"
+        },
+        {
+          "description": "Section Id from the prior paged response, e.g. s-26031",
+          "in": "query",
+          "name": "cursor",
+          "type": "string",
+          "x-example": "s-26031"
+        },
+        {
+          "description": "Page direction in paged mode",
+          "enum": [
+            "down",
+            "up"
+          ],
+          "in": "query",
+          "name": "direction",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "livescore-match": {
+      "id": "livescore-match",
+      "method": "GET",
+      "path": "/livescore/match",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "path",
+          "in": "query",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Five path segments following /en/ in a LiveScore match URL",
+          "in": "query",
+          "name": "path",
+          "required": true,
+          "type": "string",
+          "x-example": "football/uefa-nations-league/league-b-group-3/austria-vs-israel/1738267"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "livescore-match-stats": {
+      "id": "livescore-match-stats",
+      "method": "GET",
+      "path": "/livescore/match-stats",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "path",
+          "in": "query",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Five-segment path after /en/ from a LiveScore match URL",
+          "in": "query",
+          "name": "path",
+          "required": true,
+          "type": "string",
+          "x-example": "football/uefa-nations-league/league-b-group-3/austria-vs-israel/1738267"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "livescore-news": {
+      "id": "livescore-news",
+      "method": "GET",
+      "path": "/livescore/news",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "category",
+          "in": "query",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "all or a lowercase path from /livescore/news-categories; up to six segments",
+          "in": "query",
+          "name": "category",
+          "required": true,
+          "type": "string",
+          "x-example": "football/premier-league"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "livescore-news-article": {
+      "id": "livescore-news-article",
+      "method": "GET",
+      "path": "/livescore/news-article",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "path",
+          "in": "query",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Two to eight lowercase path segments after /en/news/, copied from an article slug",
+          "in": "query",
+          "name": "path",
+          "required": true,
+          "type": "string",
+          "x-example": "football/man-city-guilty-of-114-charges-what-happens-next-man-city-square"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "livescore-news-categories": {
+      "id": "livescore-news-categories",
+      "method": "GET",
+      "path": "/livescore/news-categories",
+      "pathParams": [],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "livescore-news-feed": {
+      "id": "livescore-news-feed",
+      "method": "GET",
+      "path": "/livescore/news-feed",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "include_content",
+          "in": "query",
+          "type": "boolean"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "default": false,
+          "description": "Include full RSS article content when available",
+          "in": "query",
+          "name": "include_content",
+          "type": "boolean"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "livescore-news-publishers": {
+      "id": "livescore-news-publishers",
+      "method": "GET",
+      "path": "/livescore/news-publishers",
+      "pathParams": [],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "livescore-player": {
+      "id": "livescore-player",
+      "method": "GET",
+      "path": "/livescore/player",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "path",
+          "in": "query",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "season-stats/player-slug/numeric-player-id path copied from a public LiveScore player link",
+          "in": "query",
+          "name": "path",
+          "required": true,
+          "type": "string",
+          "x-example": "season-stats/radek-vitek/56253"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "livescore-scores": {
+      "id": "livescore-scores",
+      "method": "GET",
+      "path": "/livescore/scores",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "sport",
+          "in": "query",
+          "type": "string",
+          "required": true,
+          "enum": [
+            "soccer",
+            "hockey",
+            "basketball",
+            "tennis",
+            "cricket"
+          ]
+        },
+        {
+          "name": "date",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "timezone_offset",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "paging",
+          "in": "query",
+          "type": "boolean"
+        },
+        {
+          "name": "cursor",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "direction",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "down",
+            "up"
+          ]
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "LiveScore sport id",
+          "enum": [
+            "soccer",
+            "hockey",
+            "basketball",
+            "tennis",
+            "cricket"
+          ],
+          "in": "query",
+          "name": "sport",
+          "required": true,
+          "type": "string",
+          "x-example": "soccer"
+        },
+        {
+          "description": "Calendar date in YYYYMMDD format",
+          "in": "query",
+          "name": "date",
+          "required": true,
+          "type": "string",
+          "x-example": "20260926"
+        },
+        {
+          "description": "UTC offset in hours from -12 through 14; defaults to 0",
+          "in": "query",
+          "maximum": 14,
+          "minimum": -12,
+          "name": "timezone_offset",
+          "type": "integer"
+        },
+        {
+          "description": "Request one UI-style page; defaults to false (full-day feed)",
+          "in": "query",
+          "name": "paging",
+          "type": "boolean"
+        },
+        {
+          "description": "Section Id from the prior paged response, e.g. s-26031",
+          "in": "query",
+          "name": "cursor",
+          "type": "string",
+          "x-example": "s-26031"
+        },
+        {
+          "description": "Page direction in paged mode",
+          "enum": [
+            "down",
+            "up"
+          ],
+          "in": "query",
+          "name": "direction",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "livescore-scores-toc": {
+      "id": "livescore-scores-toc",
+      "method": "GET",
+      "path": "/livescore/scores-toc",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "sport",
+          "in": "query",
+          "type": "string",
+          "required": true,
+          "enum": [
+            "soccer",
+            "hockey",
+            "basketball",
+            "tennis",
+            "cricket"
+          ]
+        },
+        {
+          "name": "date",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "timezone_offset",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "LiveScore sport id",
+          "enum": [
+            "soccer",
+            "hockey",
+            "basketball",
+            "tennis",
+            "cricket"
+          ],
+          "in": "query",
+          "name": "sport",
+          "required": true,
+          "type": "string",
+          "x-example": "soccer"
+        },
+        {
+          "description": "Calendar date in YYYYMMDD format",
+          "in": "query",
+          "name": "date",
+          "required": true,
+          "type": "string",
+          "x-example": "20260926"
+        },
+        {
+          "description": "UTC offset in hours from -12 through 14; defaults to 0",
+          "in": "query",
+          "maximum": 14,
+          "minimum": -12,
+          "name": "timezone_offset",
+          "type": "integer"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "livescore-search": {
+      "id": "livescore-search",
+      "method": "GET",
+      "path": "/livescore/search",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "sport",
+          "in": "query",
+          "type": "string",
+          "required": true,
+          "enum": [
+            "soccer",
+            "hockey",
+            "basketball",
+            "tennis",
+            "cricket"
+          ]
+        },
+        {
+          "name": "query",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "LiveScore sport token",
+          "enum": [
+            "soccer",
+            "hockey",
+            "basketball",
+            "tennis",
+            "cricket"
+          ],
+          "in": "query",
+          "name": "sport",
+          "required": true,
+          "type": "string",
+          "x-example": "soccer"
+        },
+        {
+          "description": "Optional free-text team, competition, or region term (up to 100 characters). Omit or leave empty to browse current results.",
+          "in": "query",
+          "maxLength": 100,
+          "name": "query",
+          "type": "string",
+          "x-example": "Manchester City"
+        },
+        {
+          "description": "Optional results per section (1 to 100). Defaults to 10 for a text query or 50 when query is empty.",
+          "in": "query",
+          "maximum": 100,
+          "minimum": 1,
+          "name": "limit",
+          "type": "integer",
+          "x-example": 50
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "livescore-sports": {
+      "id": "livescore-sports",
+      "method": "GET",
+      "path": "/livescore/sports",
+      "pathParams": [],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "livescore-team": {
+      "id": "livescore-team",
+      "method": "GET",
+      "path": "/livescore/team",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "path",
+          "in": "query",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Five to nine lowercase path segments following /en/ from a public LiveScore team page or linked tab",
+          "in": "query",
+          "name": "path",
+          "required": true,
+          "type": "string",
+          "x-example": "football/team/name/2909/stats/teams/70"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    }
+  }
+}
