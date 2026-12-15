@@ -32,7 +32,7 @@ if (!apiKey) throw new Error("Set CRAWLORA_API_KEY before running this example."
 const client = new LiveScoreClient({ apiKey });
 const result1 = await client.sports({});
 console.log(result1);
-const result2 = await client.liveScores({ sport: "football" });
+const result2 = await client.liveScores({ sport: "soccer" });
 console.log(result2);
 ```
 

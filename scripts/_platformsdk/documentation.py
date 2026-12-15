@@ -303,11 +303,11 @@ def _example_values(platform: str, operations: list[dict[str, Any]]) -> list[tup
         add("bo3-match-history", {})
         add("bo3-economy-baseline", {})
     elif platform == "hltv":
-        add("hltv-matches", {})
+        add("hltv-news", {})
         add("hltv-search", {"query": "Natus Vincere"})
     elif platform == "livescore":
         add("livescore-sports", {})
-        add("livescore-live-scores", {"sport": "football"})
+        add("livescore-live-scores", {"sport": "soccer"})
     elif platform == "netshort":
         add("netshort-home", {})
         add("netshort-search", {"query": "romance"})
@@ -581,6 +581,11 @@ def _values(config: dict[str, Any], operations: list[dict[str, Any]]) -> dict[st
         transcript_formats = fmt_param.get("enum") or (fmt_param.get("items") or {}).get("enum") or []
     if platform == "flashscore":
         special_notes = "The Flashscore scores feed preserves its upstream delimited text response."
+    elif platform == "hltv":
+        special_notes = (
+            "Availability varies by endpoint. Crawlora may return HTTP 503 when an HLTV resource is temporarily "
+            "unavailable. Use the news example to verify your setup and retry a 503 later."
+        )
     elif platform == "youtube":
         formats = ", ".join(f"`{item}`" for item in transcript_formats)
         special_notes = (

@@ -6,5 +6,5 @@ const client = new LiveScoreClient({ apiKey });
 
   const sports = await client.sports({  });
   console.log("sports", sports);
-  const liveScores = await client.liveScores({ sport: "football" });
+  const liveScores = await client.liveScores({ sport: "soccer" });
   console.log("liveScores", liveScores);
