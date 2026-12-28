@@ -9,8 +9,16 @@ pub struct ModelAppResponse {
     pub code: Option<i64>,
     #[serde(rename = "data", default, skip_serializing_if = "Option::is_none")]
     pub data: Option<serde_json::Value>,
+    #[serde(
+        rename = "error_code",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub error_code: Option<String>,
     #[serde(rename = "msg", default, skip_serializing_if = "Option::is_none")]
     pub msg: Option<serde_json::Value>,
+    #[serde(rename = "retryable", default, skip_serializing_if = "Option::is_none")]
+    pub retryable: Option<bool>,
     #[serde(flatten)]
     pub additional: BTreeMap<String, Value>,
 }

@@ -2,12 +2,12 @@
   "api_path_prefix": "/livescore/",
   "async_class_name": "AsyncLiveScoreClient",
   "class_name": "LiveScoreClient",
-  "contract_revision": "sha256:dd5efaf2982ab983a3696c1398cd9ac95737d0139ea3b76ad1ba681baaa7843f",
+  "contract_revision": "sha256:d53aa0a47c764cd20b6bfb8cdba82b9fcf80310f23e96f15c74304b6320f4d25",
   "coverage_summary": "live and dated scores, match statistics, competitions, teams, players, search, and news",
   "display_name": "LiveScore",
   "general_sdk_version": "1.50.0-sdk.1",
   "golang_module_name": "github.com/Crawlora-org/crawlora-livescore",
-  "golang_version": "0.1.0",
+  "golang_version": "0.2.0",
   "group_name": "livescore",
   "java_description": "Java client for Crawlora's hosted LiveScore API. Access live and dated scores, match statistics, competitions, teams, players, search, and news. Requires a Crawlora API key.",
   "maven_artifact_id": "crawlora-livescore",
@@ -18,10 +18,27 @@
   "php_repository": "https://github.com/Crawlora-org/crawlora-livescore",
   "platform": "livescore",
   "python_name": "crawlora-livescore",
+  "releases": [
+    {
+      "changes": [
+        "Updated operation contracts: livescore-competition, livescore-competitions, livescore-live-scores, livescore-match, livescore-match-stats, livescore-news, livescore-news-article, livescore-news-categories, livescore-news-feed, livescore-news-publishers, livescore-player, livescore-scores, livescore-scores-toc, livescore-search, livescore-team."
+      ],
+      "date": "2026-12-28",
+      "version": "0.2.0"
+    },
+    {
+      "changes": [
+        "Initial LiveScore platform clients for Crawlora's hosted API across JavaScript/TypeScript, Python, Go, Ruby, Java, PHP, and Rust.",
+        "Includes typed endpoint methods generated from contract revision `sha256:dd5efaf2982ab983a3696c1398cd9ac95737d0139ea3b76ad1ba681baaa7843f`."
+      ],
+      "date": "2026-10-07",
+      "version": "0.1.0"
+    }
+  ],
   "repository": "https://github.com/Crawlora-org/crawlora-livescore",
   "ruby_gem_name": "crawlora-livescore",
   "rust_crate_name": "crawlora-livescore",
   "rust_module_name": "crawlora_livescore",
-  "source_contract_sha256": "dd5efaf2982ab983a3696c1398cd9ac95737d0139ea3b76ad1ba681baaa7843f",
-  "version": "0.1.0"
+  "source_contract_sha256": "fdd70bfae4ca8efb2c684747119d0b58408bdddd94c5288961d5d7349dc00ddc",
+  "version": "0.2.0"
 }

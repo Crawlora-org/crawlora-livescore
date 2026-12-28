@@ -31,7 +31,9 @@ class _RequestOptions(TypedDict, total=False):
 ModelAppResponse = TypedDict('ModelAppResponse', {
     'code': NotRequired[int],
     'data': NotRequired[Any],
+    'error_code': NotRequired[str],
     'msg': NotRequired[Any],
+    'retryable': NotRequired[bool],
 }, total=False)
 
 ModelLivescoreResponseDoc = TypedDict('ModelLivescoreResponseDoc', {

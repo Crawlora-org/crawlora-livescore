@@ -11,8 +11,16 @@
         "data": {
           "description": "Data is the response data (can be any object or null)\n@example {\"id\": 1, \"name\": \"John Doe\"}"
         },
+        "error_code": {
+          "description": "ErrorCode is a stable text code for the failure. Only errors have it.",
+          "type": "string"
+        },
         "msg": {
           "description": "Msg is the message that describes the result of the request\n@example \"Request successful\""
+        },
+        "retryable": {
+          "description": "Retryable tells whether the same request may succeed later without a change. Only errors have it.",
+          "type": "boolean"
         }
       },
       "type": "object"

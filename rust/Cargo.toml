@@ -1,6 +1,6 @@
 [package]
 name = "crawlora-livescore"
-version = "0.1.0"
+version = "0.2.0"
 edition = "2021"
 rust-version = "1.88"
 description = "Async Rust client for Crawlora's hosted LiveScore API. Access live and dated scores, match statistics, competitions, teams, players, search, and news. Requires a Crawlora API key."

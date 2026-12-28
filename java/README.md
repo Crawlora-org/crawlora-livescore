@@ -10,7 +10,7 @@ The official Java client for Crawlora's hosted LiveScore API. It exposes 16 endp
 <dependency>
   <groupId>net.crawlora</groupId>
   <artifactId>crawlora-livescore</artifactId>
-  <version>0.1.0</version>
+  <version>0.2.0</version>
 </dependency>
 ```
 

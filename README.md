@@ -10,7 +10,7 @@ Official Crawlora client packages for the hosted LiveScore API. Access 16 API en
 - Python: [`crawlora-livescore`](python/README.md)
 - Go: [`github.com/Crawlora-org/crawlora-livescore`](go.mod)
 - Ruby: [`crawlora-livescore`](ruby/README.md)
-- Java: [`net.crawlora:crawlora-livescore:0.1.0`](java/README.md)
+- Java: [`net.crawlora:crawlora-livescore:0.2.0`](java/README.md)
 - PHP: [`crawlora/livescore`](php/README.md)
 - Rust: [`crawlora-livescore`](rust/README.md)
 

@@ -26,7 +26,7 @@ final class Client
     private ?\Closure $transport;
 
     public const PLATFORM = 'livescore';
-    public const VERSION = '0.1.0';
+    public const VERSION = '0.2.0';
     public const OPERATION_COUNT = 16;
     public const OPERATION_IDS = ["livescore-competition", "livescore-competitions", "livescore-live-scores", "livescore-match", "livescore-match-stats", "livescore-news", "livescore-news-article", "livescore-news-categories", "livescore-news-feed", "livescore-news-publishers", "livescore-player", "livescore-scores", "livescore-scores-toc", "livescore-search", "livescore-sports", "livescore-team"];
 
@@ -57,7 +57,7 @@ JSON, true, 512, JSON_THROW_ON_ERROR);
         $url = $this->buildUrl($operation, $params);
         $headers = [
             'x-api-key: ' . $this->apiKey,
-            'User-Agent: crawlora-livescore-php/0.1.0',
+            'User-Agent: crawlora-livescore-php/0.2.0',
             'Accept: ' . (in_array('text/plain', $operation['produces'], true) ? 'application/json, text/plain' : 'application/json'),
         ];
         if ($payload !== null) {

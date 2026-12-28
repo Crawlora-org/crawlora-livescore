@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "crawlora-livescore"
-version = "0.1.0"
+version = "0.2.0"
 description = "Python client for Crawlora's hosted LiveScore API. Access live and dated scores, match statistics, competitions, teams, players, search, and news."
 readme = "README.md"
 keywords = ["crawlora", "api-client", "sdk", "web-scraping", "scraping-api", "livescore", "livescore-api", "livescore-scraper", "livescore-data", "livescore-live-dated-scores", "livescore-match-statistics", "livescore-competitions", "livescore-teams", "livescore-players", "livescore-search", "livescore-news"]

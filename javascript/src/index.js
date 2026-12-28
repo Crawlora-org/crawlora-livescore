@@ -9,7 +9,7 @@ import {
 
 export class LiveScoreClient extends CrawloraClient {
   constructor(options = {}) {
-    super({ ...options, userAgent: options.userAgent ?? "crawlora-livescore-js/0.1.0" });
+    super({ ...options, userAgent: options.userAgent ?? "crawlora-livescore-js/0.2.0" });
     this["competition"] = (...args) => this.request("livescore-competition", ...args);
     this["competitions"] = (...args) => this.request("livescore-competitions", ...args);
     this["liveScores"] = (...args) => this.request("livescore-live-scores", ...args);
@@ -38,5 +38,5 @@ export {
   CrawloraServerError
 };
 export { groups, operations, operationCount, OperationIds } from "./operations.js";
-export const VERSION = "0.1.0";
+export const VERSION = "0.2.0";
 export default LiveScoreClient;

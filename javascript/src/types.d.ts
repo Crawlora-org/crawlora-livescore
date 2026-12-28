@@ -6,7 +6,9 @@ export type CrawloraBody<T = Record<string, unknown>> = T;
 export interface ModelAppResponse {
   "code"?: number;
   "data"?: unknown;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelLivescoreResponseDoc {

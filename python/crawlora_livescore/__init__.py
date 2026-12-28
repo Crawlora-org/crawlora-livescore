@@ -6,10 +6,10 @@ from .operations import OPERATION_COUNT, OPERATION_IDS, PLATFORM
 
 Client = LiveScoreClient
 AsyncClient = AsyncLiveScoreClient
-__version__ = '0.1.0'
+__version__ = '0.2.0'
 DISPLAY_NAME = 'LiveScore'
 PLATFORM = 'livescore'
-CONTRACT_REVISION = 'sha256:dd5efaf2982ab983a3696c1398cd9ac95737d0139ea3b76ad1ba681baaa7843f'
+CONTRACT_REVISION = 'sha256:d53aa0a47c764cd20b6bfb8cdba82b9fcf80310f23e96f15c74304b6320f4d25'
 
 __all__ = [
     "LiveScoreClient", "AsyncLiveScoreClient", "Client", "AsyncClient",

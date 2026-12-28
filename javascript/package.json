@@ -1,6 +1,6 @@
 {
   "name": "@crawlora-org/livescore",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "JavaScript and TypeScript client for Crawlora's hosted LiveScore API. Access live and dated scores, match statistics, competitions, teams, players, search, and news.",
   "homepage": "https://crawlora.net/?utm_source=npm&utm_medium=referral&utm_campaign=platform-clients&utm_content=livescore-javascript-homepage",
   "bugs": { "url": "https://github.com/Crawlora-org/crawlora-livescore/issues" },

@@ -7,7 +7,7 @@ from .async_client import AsyncCrawloraClient
 class LiveScoreClient(CrawloraClient):
     """Synchronous LiveScore API client."""
     def __init__(self, *args: Any, **kwargs: Any) -> None:
-        kwargs.setdefault('user_agent', 'crawlora-livescore-python/0.1.0')
+        kwargs.setdefault('user_agent', 'crawlora-livescore-python/0.2.0')
         super().__init__(*args, **kwargs)
 
     def competition(self, **params: Any) -> Any:
@@ -109,7 +109,7 @@ class LiveScoreClient(CrawloraClient):
 class AsyncLiveScoreClient(AsyncCrawloraClient):
     """Asynchronous LiveScore API client."""
     def __init__(self, *args: Any, **kwargs: Any) -> None:
-        kwargs.setdefault('user_agent', 'crawlora-livescore-python/0.1.0')
+        kwargs.setdefault('user_agent', 'crawlora-livescore-python/0.2.0')
         super().__init__(*args, **kwargs)
 
     async def competition(self, **params: Any) -> Any:
